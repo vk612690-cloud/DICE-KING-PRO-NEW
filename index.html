@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DICE KING PRO</title>
+<style>
+:root{--gold:#f7c65b;--gold2:#ffe7a3;--bg:#080a11;--panel:#131827;--muted:#8992a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#29304b 0,#111625 38%,#080a11 78%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:18px 15px 28px}
+.wrap{max-width:520px;margin:auto}.top{text-align:center;padding:10px 0 18px}.crown{font-size:27px;filter:drop-shadow(0 0 12px #e9b949)}h1{margin:5px 0 3px;font-size:28px;letter-spacing:3px;color:var(--gold2);text-shadow:0 2px 18px #c38a29}.sub{font-size:10px;letter-spacing:3px;color:#aeb6ca}
+.panel{background:linear-gradient(145deg,rgba(31,39,59,.96),rgba(15,19,31,.98));border:1px solid rgba(247,198,91,.25);border-radius:20px;padding:18px;box-shadow:0 14px 38px #0008,inset 0 1px #ffffff12;margin-bottom:14px}
+.label{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:bold}
+.stage{height:190px;display:flex;align-items:center;justify-content:center;gap:25px;perspective:800px;padding:12px 0}
+.die{width:76px;height:76px;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 13px 10px #0009)}
+.face{position:absolute;width:76px;height:76px;border-radius:15px;background:linear-gradient(145deg,#fff8dc,#d9b96d);border:2px solid #fff1c0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px;gap:3px;box-shadow:inset 0 2px 5px #fff9,inset 0 -5px 8px #8e682b66}
+.face.front{transform:translateZ(38px)}.face.back{transform:rotateY(180deg) translateZ(38px)}.face.right{transform:rotateY(90deg) translateZ(38px)}.face.left{transform:rotateY(-90deg) translateZ(38px)}.face.top{transform:rotateX(90deg) translateZ(38px)}.face.bottom{transform:rotateX(-90deg) translateZ(38px)}
+.pip{border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#080a10 70%);box-shadow:inset 0 1px 2px #0008;align-self:center;justify-self:center;width:12px;height:12px;opacity:0}.pip.on{opacity:1}
+.result{text-align:center;font-size:25px;font-weight:900;letter-spacing:2px;color:var(--gold2);min-height:32px;text-shadow:0 0 15px #e5ac3c66}.sum{color:#aab3c9;font-size:12px;margin-top:4px}
+button{border:0;cursor:pointer;font-weight:900;letter-spacing:1.5px}.roll{width:100%;padding:17px;border-radius:14px;background:linear-gradient(110deg,#b77920,#ffe08a,#c18a2b);color:#211605;font-size:16px;box-shadow:0 7px 0 #754916,0 12px 24px #d99c3340;text-shadow:0 1px #fff8}.roll:active{transform:translateY(4px);box-shadow:0 3px 0 #754916}.roll:disabled{opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.stat{background:#0b101d;border:1px solid #ffffff12;border-radius:13px;padding:12px 5px;text-align:center}.stat b{display:block;color:var(--gold2);font-size:19px}.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pill{padding:13px;border-radius:12px;background:#0b101d;border:1px solid #ffffff16;text-align:center}.pill b{display:block;font-size:16px;color:#fff}.pill small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.history-head strong{color:var(--gold2);letter-spacing:1px;font-size:13px}.clear{background:transparent;color:#e6b957;font-size:10px;padding:6px}.history{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#0a0f1b;border:1px solid #ffffff18;border-radius:9px;padding:8px 10px;font-size:11px;color:#d8deec}.empty{font-size:12px;color:var(--muted);text-align:center;width:100%;padding:10px}
+.note{text-align:center;color:#737e95;font-size:10px;line-height:1.5;padding:4px 12px}.goldline{height:1px;background:linear-gradient(90deg,transparent,#d5a84f,transparent);margin:12px 0}
+@media(max-width:360px){.stage{gap:13px}.die{transform:scale(.88)}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="crown">♛</div><h1>DICE KING PRO</h1><div class="sub">3D DICE • GAME TRACKER</div></header>
+<section class="panel"><div class="label">LIVE DICE ARENA</div><div class="stage" id="stage">
+<div class="die" id="d1"></div><div class="die" id="d2"></div><div class="die" id="d3"></div>
+</div><div class="result" id="result">READY TO ROLL</div><div class="sum" id="sum">Three dice • Total 3–18</div>
+<div class="goldline"></div><button class="roll" id="roll" onclick="rollDice()">✦ &nbsp; ROLL THE DICE &nbsp; ✦</button>
+<div class="grid"><div class="stat"><b id="total">0</b><span>TOTAL ROLLS</span></div><div class="stat"><b id="big">0</b><span>BIG RESULTS</span></div><div class="stat"><b id="small">0</b><span>SMALL RESULTS</span></div></div>
+</section>
+<section class="panel"><div class="label" style="margin-bottom:12px">RESULT OVERVIEW</div><div class="pills"><div class="pill"><b id="bs">—</b><small>BIG / SMALL</small></div><div class="pill"><b id="triple">—</b><small>TRIPLE STATUS</small></div></div></section>
+<section class="panel"><div class="history-head"><strong>RECENT HISTORY</strong><button class="clear" onclick="clearHistory()">CLEAR</button></div><div class="history" id="history"><div class="empty">Your rolls will appear here</div></div></section>
+<div class="note">For tracking and entertainment only. Dice outcomes are random; past rolls cannot predict future results. Big = 11–18 • Small = 3–10.</div>
+</div>
+<script>
+const patterns={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function makeDie(el){el.innerHTML='';['front','back','right','left','top','bottom'].forEach((face,idx)=>{let f=document.createElement('div');f.className='face '+face;for(let i=0;i<9;i++){let p=document.createElement('i');p.className='pip';f.appendChild(p)}el.appendChild(f)});showFace(el,1)}
+function showFace(el,n){let f=el.querySelector('.front');[...f.children].forEach((p,i)=>p.classList.toggle('on',patterns[n].includes(i)))}
+['d1','d2','d3'].forEach(id=>makeDie(document.getElementById(id)));
+let rolls=JSON.parse(localStorage.getItem('dkp_history')||'[]');
+function render(){let big=rolls.filter(x=>x.sum>=11&&!x.triple).length, small=rolls.filter(x=>x.sum<=10&&!x.triple).length;document.getElementById('total').textContent=rolls.length;document.getElementById('big').textContent=big;document.getElementById('small').textContent=small;let h=document.getElementById('history');h.innerHTML=rolls.length?rolls.slice(0,18).map(x=>`<div class="chip">${x.d.join(' · ')} <b style="color:#f7ce73">=${x.sum}</b> ${x.triple?'★':''}</div>`).join(''):'<div class="empty">Your rolls will appear here</div>';localStorage.setItem('dkp_history',JSON.stringify(rolls))}
+function rollDice(){let btn=document.getElementById('roll');btn.disabled=true;let vals=[1,2,3].map(()=>1+Math.floor(Math.random()*6));let els=['d1','d2','d3'].map(id=>document.getElementById(id));els.forEach((el,i)=>{el.style.transform=`rotateX(${720+Math.random()*360}deg) rotateY(${720+Math.random()*360}deg) rotateZ(${Math.random()*180}deg)`});setTimeout(()=>{vals.forEach((v,i)=>{showFace(els[i],v);els[i].style.transform='rotateX(0deg) rotateY(0deg) rotateZ(0deg)'});let sum=vals.reduce((a,b)=>a+b,0),triple=vals.every(v=>v===vals[0]),bs=sum>=11?'BIG':'SMALL';document.getElementById('result').textContent=triple?'TRIPLE!':bs;document.getElementById('sum').textContent=`${vals.join(' + ')} = ${sum}`;document.getElementById('bs').textContent=bs;document.getElementById('triple').textContent=triple?'YES ★':'NO';rolls.unshift({d:vals,sum,triple});rolls=rolls.slice(0,100);render();btn.disabled=false},850)}
+function clearHistory(){if(confirm('Clear all saved rolls?')){rolls=[];render();document.getElementById('result').textContent='READY TO ROLL';document.getElementById('sum').textContent='Three dice • Total 3–18';document.getElementById('bs').textContent='—';document.getElementById('triple').textContent='—'}}
+render();
+</script></body></html>
