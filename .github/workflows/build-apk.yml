@@ -32,8 +32,8 @@ jobs:
           "$SDKMANAGER" --sdk_root=/usr/local/lib/android/sdk "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
-        run: unzip -q DICE_KING_PRO_PREMIUM_UPDATE.zip -d project
-
+        
+        run: unzip -q DICE_KING_PRO_PREMIUM_UPDATE_FIXED.zip -d project
       - name: Build APK
         run: |
           cd project
