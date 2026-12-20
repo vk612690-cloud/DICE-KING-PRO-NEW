@@ -33,7 +33,7 @@ jobs:
 
       - name: Extract project
         
-        run: unzip -q DICE_KING_PRO_ADVANCED_V4_ICON.zip -d project
+        run: unzip -q DICE_KING_PRO_ADVANCED_V5_ANALYSIS.zip -d project
       - name: Build APK
         run: |
           cd project
